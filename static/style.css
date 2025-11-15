@@ -1,0 +1,92 @@
+/* ====== Основные цвета ====== */
+:root {
+  --purple-dark: #5c2d91;
+  --purple: #7a35c9;
+  --purple-light: #b18cff;
+  --white: #ffffff;
+  --gray-bg: #f5f2fa;
+}
+
+/* ====== Фон и базовые элементы ====== */
+body {
+  background-color: var(--gray-bg);
+  font-family: "Segoe UI", sans-serif;
+}
+
+/* ====== Навигационное меню ====== */
+.navbar {
+  background: var(--purple-dark) !important;
+}
+
+.nav-link,
+.navbar-brand {
+  color: var(--white) !important;
+  font-weight: 500;
+}
+
+.nav-link:hover,
+.navbar-brand:hover {
+  color: var(--purple-light) !important;
+  transition: 0.3s;
+}
+
+/* ====== Кнопки ====== */
+.btn-primary {
+  background: var(--purple);
+  border-color: var(--purple);
+}
+
+.btn-primary:hover {
+  background: var(--purple-dark);
+  border-color: var(--purple-dark);
+}
+
+/* ====== Карточки товаров ====== */
+.card {
+  border: none;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--white);
+  box-shadow: 0 4px 10px rgba(92, 45, 145, 0.15);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 18px rgba(92, 45, 145, 0.25);
+}
+
+.card-img-top {
+  height: 200px;
+  object-fit: cover;
+}
+
+/* Название и цена */
+.card-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--purple-dark);
+}
+
+.card-text {
+  font-size: 16px;
+  font-weight: bold;
+  color: var(--purple);
+}
+
+/* ====== Поисковая строка ====== */
+.input-group .form-control {
+  border-radius: 8px 0 0 8px;
+  border-color: var(--purple);
+}
+
+.input-group .btn {
+  border-radius: 0 8px 8px 0;
+}
+
+/* ====== Состояние "Ничего не найдено" ====== */
+p {
+  color: var(--purple-dark);
+  font-size: 18px;
+  font-weight: 500;
+}

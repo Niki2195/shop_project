@@ -1,0 +1,30 @@
+{% extends 'store/base.html' %} {% block content %}
+<h2>Вход в личный кабинет</h2>
+{% if messages %} {% for message in messages %}
+<div class="alert alert-danger" role="alert">{{ message }}</div>
+{% endfor %} {% endif %}
+<form method="POST">
+  {% csrf_token %}
+  <div class="mb-3">
+    <label for="username">Имя пользователя:</label>
+    <input
+      id="username"
+      type="text"
+      name="username"
+      class="form-control"
+      required
+    />
+  </div>
+  <div class="mb-3">
+    <label for="password">Пароль:</label>
+    <input
+      id="password"
+      type="password"
+      name="password"
+      class="form-control"
+      required
+    />
+  </div>
+  <button type="submit" class="btn btn-primary">Войти</button>
+</form>
+{% endblock %}

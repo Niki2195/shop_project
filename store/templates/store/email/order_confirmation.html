@@ -1,0 +1,18 @@
+<!-- store/templates/store/email/order_confirmation.html -->
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Подтверждение заказа</title>
+  </head>
+  <body>
+    <h2>Спасибо за ваш заказ!</h2>
+    <p>Номер заказа: {{ order.id }}</p>
+    <p>Имя: {{ order.name }}</p>
+    <p>Email: {{ order.email }}</p>
+    <p>Адрес: {{ order.address }}</p>
+    <p>Телефон: {{ order.phone }}</p>
+    <p>Комментарий: {{ order.comment }}</p>
+    <p>Сумма заказа: {{ order.total_price|floatformat:2 }} ₼</p>
+  </body>
+</html>

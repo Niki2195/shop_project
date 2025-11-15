@@ -1,0 +1,41 @@
+{% extends 'store/base.html' %} {% block content %}
+<h1>Регистрация</h1>
+<form method="POST">
+  {% csrf_token %}
+  <div class="mb-3">
+    <label for="username">Имя пользователя:</label>
+    <input
+      id="username"
+      type="text"
+      name="username"
+      class="form-control"
+      required
+    />
+  </div>
+  <div class="mb-3">
+    <label for="email">Электронная почта:</label>
+    <input id="email" type="email" name="email" class="form-control" required />
+  </div>
+  <div class="mb-3">
+    <label for="password1">Пароль:</label>
+    <input
+      id="password1"
+      type="password"
+      name="password1"
+      class="form-control"
+      required
+    />
+  </div>
+  <div class="mb-3">
+    <label for="password2">Подтверждение пароля:</label>
+    <input
+      id="password2"
+      type="password"
+      name="password2"
+      class="form-control"
+      required
+    />
+  </div>
+  <button type="submit" class="btn btn-primary">Зарегистрироваться</button>
+</form>
+{% endblock %}

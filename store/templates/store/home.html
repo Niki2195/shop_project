@@ -1,0 +1,64 @@
+{% extends 'store/base.html' %} {% load static %} {% block content %}
+
+<h2 class="mb-3">🎧 Наши Товары</h2>
+
+<!-- Форма поиска -->
+<form method="GET" class="mb-4">
+  <div class="input-group shadow-sm">
+    <input
+      type="text"
+      name="q"
+      class="form-control"
+      placeholder="🔍 Поиск товаров..."
+      value="{{ query }}"
+    />
+    <button class="btn btn-primary" type="submit">Искать</button>
+  </div>
+</form>
+
+{% if products %}
+<div class="row g-4">
+  {% for product in products %}
+  <div class="col-md-3">
+    <div class="card product-card h-100 text-center p-2">
+      <a href="{% url 'product_detail' product.slug %}">
+        <img
+          src="{{ product.image.url }}"
+          class="card-img-top"
+          alt="{{ product.name }}"
+        />
+      </a>
+
+      <div class="card-body">
+        <h5 class="card-title">{{ product.name }}</h5>
+
+        <!-- Рейтинг ⭐ -->
+        <div class="stars mb-1">⭐⭐⭐⭐⭐</div>
+
+        <p class="card-text fw-bold fs-5">{{ product.price }} ₼</p>
+
+        <!-- Кнопка добавления -->
+        <a
+          href="{% url 'add_to_cart' product.slug %}"
+          class="btn btn-primary w-100 add-btn"
+        >
+          🛒 Добавить
+        </a>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<p class="text-center mt-5 fs-5">❌ Товары не найдены</p>
+{% endif %}
+
+<!-- Плавающая кнопка корзины -->
+{% if cart %}
+<a href="{% url 'cart' %}" class="cart-floating">
+  🛍
+  <span class="cart-badge">{{ cart|length }}</span>
+</a>
+{% else %}
+<a href="{% url 'cart' %}" class="cart-floating"> 🛍 </a>
+{% endif %} {% endblock %}

@@ -1,0 +1,33 @@
+{% extends 'store/base.html' %} {% block content %}
+<h2>Оформление заказа</h2>
+<form method="POST">
+  {% csrf_token %}
+  <div class="mb-3">
+    <label for="name">Имя</label>
+    <input type="text" class="form-control" id="name" name="name" required />
+  </div>
+  <div class="mb-3">
+    <label for="email">Email</label>
+    <input type="email" class="form-control" id="email" name="email" required />
+  </div>
+  <div class="mb-3">
+    <label for="address">Адрес доставки</label>
+    <input
+      type="text"
+      class="form-control"
+      id="address"
+      name="address"
+      required
+    />
+  </div>
+  <div class="mb-3">
+    <label for="phone">Телефон</label>
+    <input id="phone" type="phone" class="form-control" name="phone" required />
+  </div>
+  <div class="mb-3">
+    <label for="comment">Комментарий к заказу</label>
+    <input id="comment" type="text" class="form-control" name="comment" />
+  </div>
+  <button type="submit" class="btn btn-primary">Оформить заказ</button>
+</form>
+{% endblock %}

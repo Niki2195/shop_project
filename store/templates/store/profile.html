@@ -1,0 +1,112 @@
+{% extends 'store/base.html' %}
+
+{% block content %}
+<h2>Мой профиль</h2>
+
+<p>Пользователь: <strong>{{ user.username }}</strong></p>
+
+<h3>История заказов:</h3>
+
+<!-- Фильтр по статусу -->
+<form method="GET" class="mb-3">
+  <label for="status">Фильтр по статусу:</label>
+  <select name="status" id="status" class="form-select w-auto d-inline">
+    <option value="">Все</option>
+    {% for code, label in status_choices %}
+      <option value="{{ code }}" {% if status_filter == code %}selected{% endif %}>{{ label }}</option>
+    {% endfor %}
+  </select>
+  <button type="submit" class="btn btn-primary btn-sm">Применить</button>
+</form>
+
+{% if orders_data %}
+  {% for order, items in orders_data.items %}
+    <div class="card mb-4 p-3">
+      <h4>Заказ №{{ order.id }} — {{ order.created_at|date:"d.m.Y H:i" }}</h4>
+      <p>Статус: <strong>{{ order.status }}</strong></p>
+
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>Товар</th>
+            <th>Изображение</th>
+            <th>Количество</th>
+            <th>Цена за единицу</th>
+            <th>Итого</th>
+            <th>Действия</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in items %}
+            <tr>
+              <td>{{ item.product.name }}</td>
+              <td>
+                {% if item.product.image %}
+                  <img
+                    src="{{ item.product.image.url }}"
+                    class="img-thumbnail"
+                    style="width: 80px; cursor: pointer"
+                    onclick="enlargeImage(this)"
+                  />
+                {% else %}
+                  Нет изображения
+                {% endif %}
+              </td>
+              <td>{{ item.quantity }}</td>
+              <td>{{ item.price|floatformat:2 }} ₼</td>
+              <td>{{ item.total_price|floatformat:2 }} ₼</td>
+              <td>
+                {% if order.status != "Completed" %}
+                  <a href="{% url 'profile_increase' order.id item.id %}" class="btn btn-sm btn-success">+</a>
+                  <a href="{% url 'profile_decrease' order.id item.id %}" class="btn btn-sm btn-warning">-</a>
+                  <a href="{% url 'profile_remove' order.id item.id %}" class="btn btn-sm btn-danger">Удалить</a>
+                {% else %}
+                  -
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+
+      <p class="text-end">
+        <strong>Общая сумма заказа: {{ order.total_price|floatformat:2 }} ₼</strong>
+      </p>
+    </div>
+  {% endfor %}
+{% else %}
+  <p>У вас пока нет заказов.</p>
+{% endif %}
+
+<!-- Скрипт увеличения изображения -->
+<script>
+function enlargeImage(img) {
+  const overlay = document.createElement("div");
+  overlay.style.position = "fixed";
+  overlay.style.top = 0;
+  overlay.style.left = 0;
+  overlay.style.width = "100vw";
+  overlay.style.height = "100vh";
+  overlay.style.backgroundColor = "rgba(0,0,0,0.8)";
+  overlay.style.display = "flex";
+  overlay.style.justifyContent = "center";
+  overlay.style.alignItems = "center";
+  overlay.style.cursor = "zoom-out";
+  overlay.style.zIndex = 9999;
+
+  const bigImg = document.createElement("img");
+  bigImg.src = img.src;
+  bigImg.style.maxWidth = "90%";
+  bigImg.style.maxHeight = "90%";
+  bigImg.style.border = "2px solid white";
+  bigImg.style.borderRadius = "5px";
+  bigImg.style.boxShadow = "0 0 15px #000";
+
+  overlay.appendChild(bigImg);
+  overlay.addEventListener("click", () => document.body.removeChild(overlay));
+
+  document.body.appendChild(overlay);
+}
+</script>
+
+{% endblock %}

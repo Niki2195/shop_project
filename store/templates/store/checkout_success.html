@@ -1,0 +1,15 @@
+{% extends 'store/base.html' %} {% block content %}
+<h2>Спасибо за заказ!</h2>
+<p>Ваш заказ был успешно оформлен.</p>
+
+{% if order %}
+<p><strong>Имя пользователя:</strong> {{ request.user.username }}</p>
+<p><strong>Имя получателя:</strong> {{ order.name }}</p>
+<p><strong>Email:</strong> {{ order.email }}</p>
+<p><strong>Адрес:</strong> {{ order.address }}</p>
+<p><strong>Телефон:</strong> {{ order.phone }}</p>
+<p><strong>Комментарий:</strong> {{ order.comment }}</p>
+<p><strong>Сумма заказа:</strong> {{ order.total_price|floatformat:2 }} ₼</p>
+{% else %}
+<p>Заказ не найден.</p>
+{% endif %} {% endblock %}
